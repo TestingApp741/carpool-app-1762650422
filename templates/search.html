@@ -1,0 +1,115 @@
+<body>
+    <header>
+        <h1>Search Results</h1>
+        <nav>
+            <a href="#search">Search Rides</a>
+            <a href="#offer">Offer a Ride</a>
+            <a href="#profile">Profile</a>
+        </nav>
+    </header>
+    <main>
+        <section id="search-results">
+            <h2>Your Search Results</h2>
+            <div id="results-container">
+                <!-- Dynamic results will be injected here -->
+            </div>
+            <div id="no-results" style="display: none;">
+                <p>No rides found matching your criteria.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Carpool App. All rights reserved.</p>
+    </footer>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        #results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .ride-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+        .ride-card:hover {
+            transform: scale(1.02);
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        @media (max-width: 600px) {
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultsContainer = document.getElementById('results-container');
+            const noResults = document.getElementById('no-results');
+
+            // Simulated search results
+            const searchResults = [
+                { id: 1, departure: 'City A', arrival: 'City B', time: '10:00 AM', seats: 3 },
+                { id: 2, departure: 'City C', arrival: 'City D', time: '11:30 AM', seats: 2 }
+            ];
+
+            if (searchResults.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                searchResults.forEach(ride => {
+                    const rideCard = document.createElement('div');
+                    rideCard.className = 'ride-card';
+                    rideCard.innerHTML = `
+                        <h3>Ride from ${ride.departure} to ${ride.arrival}</h3>
+                        <p>Departure Time: ${ride.time}</p>
+                        <p>Available Seats: ${ride.seats}</p>
+                        <button onclick="bookRide(${ride.id})">Book Now</button>
+                    `;
+                    resultsContainer.appendChild(rideCard);
+                });
+            }
+        });
+
+        function bookRide(rideId) {
+            alert('Ride ' + rideId + ' booked successfully!');
+        }
+    </script>
+</body>

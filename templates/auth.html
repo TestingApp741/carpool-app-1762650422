@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Authentication</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #4A90E2;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #4A90E2;
+            outline: none;
+        }
+        button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #357ABD;
+        }
+        .toggle-link {
+            margin-top: 15px;
+            color: #4A90E2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="form-title">Login</h2>
+        <form id="auth-form">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+            <a href="#" class="toggle-link" id="toggle-link">Don't have an account? Register</a>
+        </form>
+    </div>
+
+    <script>
+        const formTitle = document.getElementById('form-title');
+        const authForm = document.getElementById('auth-form');
+        const toggleLink = document.getElementById('toggle-link');
+
+        toggleLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (formTitle.innerText === 'Login') {
+                formTitle.innerText = 'Register';
+                toggleLink.innerText = 'Already have an account? Login';
+                authForm.innerHTML = `
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                    <a href="#" class="toggle-link" id="toggle-link">Already have an account? Login</a>
+                `;
+                attachToggleLink();
+            } else {
+                formTitle.innerText = 'Login';
+                toggleLink.innerText = "Don't have an account? Register";
+                authForm.innerHTML = `
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <a href="#" class="toggle-link" id="toggle-link">Don't have an account? Register</a>
+                `;
+                attachToggleLink();
+            }
+        });
+
+        function attachToggleLink() {
+            const newToggleLink = document.getElementById('toggle-link');
+            newToggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleLink.click();
+            });
+        }
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simulate authentication process
+            alert(`Email: ${email}\nPassword: ${password}`);
+        });
+    </script>
+</body>
+</html>

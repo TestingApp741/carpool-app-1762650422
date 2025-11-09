@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messaging Interface</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .message {
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 5px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .message-input {
+            display: flex;
+            margin-top: auto;
+        }
+        .message-input textarea {
+            flex: 1;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            resize: none;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        .message-input button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .message-input button:hover {
+            background-color: #0056b3;
+        }
+        @media (max-width: 600px) {
+            .message-input {
+                flex-direction: column;
+            }
+            .message-input textarea {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Messaging</h1>
+    </header>
+    <div class="container" id="messageContainer">
+        <!-- Messages will be dynamically inserted here -->
+    </div>
+    <div class="message-input">
+        <textarea id="messageText" rows="3" placeholder="Type your message..."></textarea>
+        <button id="sendMessage">Send</button>
+    </div>
+    <script>
+        const messageContainer = document.getElementById('messageContainer');
+        const messageText = document.getElementById('messageText');
+        const sendMessageButton = document.getElementById('sendMessage');
+
+        sendMessageButton.addEventListener('click', () => {
+            const messageContent = messageText.value.trim();
+            if (messageContent) {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message';
+                messageElement.textContent = messageContent;
+                messageContainer.appendChild(messageElement);
+                messageText.value = '';
+                messageContainer.scrollTop = messageContainer.scrollHeight; // Auto-scroll to the bottom
+            } else {
+                alert('Please enter a message.');
+            }
+        });
+
+        messageText.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessageButton.click();
+            }
+        });
+    </script>
+</body>
+</html>

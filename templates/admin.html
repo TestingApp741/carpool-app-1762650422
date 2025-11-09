@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        nav {
+            margin: 20px 0;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .error {
+            color: red;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <a href="#users">Manage Users</a>
+            <a href="#rides">Manage Rides</a>
+            <a href="#reports">View Reports</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2 id="users">User Management</h2>
+        <div id="user-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- User data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+        <h2 id="rides">Ride Management</h2>
+        <div id="ride-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ride ID</th>
+                        <th>Departure</th>
+                        <th>Destination</th>
+                        <th>Driver</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Ride data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+        <h2 id="reports">Reports</h2>
+        <div id="report-list">
+            <button id="generate-report">Generate Report</button>
+            <div id="report-message" class="error"></div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userList = document.querySelector('#user-list tbody');
+            const rideList = document.querySelector('#ride-list tbody');
+            const reportMessage = document.getElementById('report-message');
+
+            // Mock data for demonstration
+            const users = [
+                { id: 1, name: 'John Doe', email: 'john@example.com' },
+                { id: 2, name: 'Jane Smith', email: 'jane@example.com' }
+            ];
+
+            const rides = [
+                { id: 1, departure: 'City A', destination: 'City B', driver: 'John Doe' },
+                { id: 2, departure: 'City C', destination: 'City D', driver: 'Jane Smith' }
+            ];
+
+            function populateUsers() {
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td><button onclick="deleteUser(${user.id})">Delete</button></td>
+                    `;
+                    userList.appendChild(row);
+                });
+            }
+
+            function populateRides() {
+                rides.forEach(ride => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${ride.id}</td>
+                        <td>${ride.departure}</td>
+                        <td>${ride.destination}</td>
+                        <td>${ride.driver}</td>
+                        <td><button onclick="deleteRide(${ride.id})">Delete</button></td>
+                    `;
+                    rideList.appendChild(row);
+                });
+            }
+
+            function deleteUser(id) {
+                // Logic to delete user
+                alert('User ' + id + ' deleted.');
+            }
+
+            function deleteRide(id) {
+                // Logic to delete ride
+                alert('Ride ' + id + ' deleted.');
+            }
+
+            document.getElementById('generate-report').addEventListener('click', function() {
+                reportMessage.textContent = 'Report generated successfully!';
+                setTimeout(() => {
+                    reportMessage.textContent = '';
+                }, 3000);
+            });
+
+            populateUsers();
+            populateRides();
+        });
+    </script>
+</body>
+</html>

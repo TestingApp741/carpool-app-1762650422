@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carpool Application</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+        nav {
+            margin: 20px 0;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .input-group input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Carpool</h1>
+        <nav>
+            <a href="#search">Search Rides</a>
+            <a href="#offer">Offer a Ride</a>
+            <a href="#messages">Messages</a>
+            <a href="#admin">Admin</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h2 id="search">Search for Rides</h2>
+        <div class="input-group">
+            <label for="location">Departure Location</label>
+            <input type="text" id="location" placeholder="Enter departure location">
+        </div>
+        <div class="input-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" placeholder="Enter destination">
+        </div>
+        <div class="input-group">
+            <label for="time">Preferred Time</label>
+            <input type="datetime-local" id="time">
+        </div>
+        <button id="searchButton">Search</button>
+        
+        <h2 id="offer">Offer a Ride</h2>
+        <div class="input-group">
+            <label for="offerLocation">Departure Location</label>
+            <input type="text" id="offerLocation" placeholder="Enter departure location">
+        </div>
+        <div class="input-group">
+            <label for="offerDestination">Destination</label>
+            <input type="text" id="offerDestination" placeholder="Enter destination">
+        </div>
+        <div class="input-group">
+            <label for="offerTime">Departure Time</label>
+            <input type="datetime-local" id="offerTime">
+        </div>
+        <button id="offerButton">Offer Ride</button>
+    </div>
+    <footer>
+        <p>&copy; 2023 Carpool Application. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const location = document.getElementById('location').value;
+            const destination = document.getElementById('destination').value;
+            const time = document.getElementById('time').value;
+            alert(`Searching for rides from ${location} to ${destination} at ${time}`);
+        });
+
+        document.getElementById('offerButton').addEventListener('click', function() {
+            const offerLocation = document.getElementById('offerLocation').value;
+            const offerDestination = document.getElementById('offerDestination').value;
+            const offerTime = document.getElementById('offerTime').value;
+            alert(`Offering a ride from ${offerLocation} to ${offerDestination} at ${offerTime}`);
+        });
+    </script>
+</body>
+</html>

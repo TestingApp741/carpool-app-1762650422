@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Ratings and Reviews</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #4A90E2;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .rating-score {
+            font-size: 24px;
+            color: #FFD700;
+        }
+        .review {
+            margin-top: 10px;
+            padding: 10px;
+            border-left: 4px solid #4A90E2;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+        .submit-review {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        .submit-review textarea {
+            resize: none;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .submit-review button {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .submit-review button:hover {
+            background-color: #357ABD;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>User Ratings and Reviews</h1>
+        <div id="ratings-container"></div>
+        <div class="submit-review">
+            <textarea id="review-text" rows="4" placeholder="Write your review..."></textarea>
+            <button id="submit-review">Submit Review</button>
+            <div class="error" id="error-message"></div>
+        </div>
+    </div>
+
+    <script>
+        const ratingsContainer = document.getElementById('ratings-container');
+        const reviewText = document.getElementById('review-text');
+        const submitButton = document.getElementById('submit-review');
+        const errorMessage = document.getElementById('error-message');
+
+        const ratings = [
+            { score: 5, comment: "Excellent ride! Highly recommend." },
+            { score: 4, comment: "Very good experience, will use again." },
+            { score: 3, comment: "Average ride, nothing special." }
+        ];
+
+        function renderRatings() {
+            ratingsContainer.innerHTML = '';
+            ratings.forEach(rating => {
+                const ratingDiv = document.createElement('div');
+                ratingDiv.className = 'rating';
+                ratingDiv.innerHTML = `<span class="rating-score">${'★'.repeat(rating.score)}</span>`;
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = 'review';
+                reviewDiv.textContent = rating.comment;
+                ratingDiv.appendChild(reviewDiv);
+                ratingsContainer.appendChild(ratingDiv);
+            });
+        }
+
+        function submitReview() {
+            const comment = reviewText.value.trim();
+            if (comment === '') {
+                errorMessage.textContent = 'Please enter a review.';
+                return;
+            }
+            errorMessage.textContent = '';
+            const newRating = { score: 5, comment }; // Assuming a default score of 5 for simplicity
+            ratings.push(newRating);
+            reviewText.value = '';
+            renderRatings();
+        }
+
+        submitButton.addEventListener('click', submitReview);
+        renderRatings();
+    </script>
+</body>
+</html>
